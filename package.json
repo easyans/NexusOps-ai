@@ -1,0 +1,26 @@
+{
+  "name": "nexusops-ai",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "db:up": "docker compose up -d",
+    "db:push": "npm run db:push -w @nexusops/api",
+    "db:seed": "npm run db:seed -w @nexusops/api",
+    "db:backfill": "npm run db:backfill -w @nexusops/api",
+    "dev:api": "npm run dev -w @nexusops/api",
+    "dev:web": "npm run dev -w @nexusops/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "typescript-eslint": "^8.74.0"
+  }
+}

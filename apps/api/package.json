@@ -1,0 +1,33 @@
+{
+  "name": "@nexusops/api",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file=../../.env src/server.ts",
+    "build": "node build.mjs",
+    "start": "node --enable-source-maps dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:push": "drizzle-kit push",
+    "db:seed": "tsx --env-file=../../.env src/db/seed.ts",
+    "db:backfill": "tsx --env-file=../../.env src/db/backfill.ts"
+  },
+  "dependencies": {
+    "@fastify/cors": "^10.0.0",
+    "@google/genai": "^1.0.0",
+    "@nexusops/shared": "*",
+    "drizzle-orm": "^0.36.0",
+    "fastify": "^5.0.0",
+    "pg": "^8.13.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.11.0",
+    "drizzle-kit": "^0.28.0",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^4.1.12"
+  }
+}
